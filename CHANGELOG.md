@@ -5,6 +5,7 @@
 :wrench: **Maintenance**
 
 - Remove broken link and reference to British Dyslexia Association
+- Improve signposting from card component to care cards
 
 ## 8.15.1 - 10 November 2026
 
