@@ -2,6 +2,10 @@
 
 ## TBC
 
+:new: **New features**
+
+- Update entries in the A to Z of NHS health writing for: family and carer access (proxy access), NHS account, NHS app and online services
+
 :wrench: **Maintenance**
 
 - Remove broken link and reference to British Dyslexia Association
