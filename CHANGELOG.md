@@ -8,6 +8,7 @@
 - Improve signposting from card component to care cards
 - Clarify how and where to add content in panel component and confirmation page
 - Correct info about NHS numbers reserved for testing
+- Remove abbreviation NHSE from entry for NHS England
 
 ## 8.15.1 - 10 November 2026
 
