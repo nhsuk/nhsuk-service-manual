@@ -1,9 +1,9 @@
 {% set pageTitle = "Product pages" %}
-{% set pageDescription = "Use a product page to explain and promote what your staff-facing service or platform offers." %}
+{% set pageDescription = "Use a product page to explain and promote what your staff-facing product, service or platform offers." %}
 {% set pageSection = "Design system" %}
 {% set subSection = "Patterns" %}
 {% set theme = "Pages" %}
-{% set dateUpdated = "October 2026" %}
+{% set dateUpdated = "December 2026" %}
 {% set backlog_issue_id = "571" %}
 
 {% extends "layouts/app-layout.njk" %}
@@ -22,55 +22,52 @@
 
 <h2 id="when-to-use">When to use a product page</h2>
 
-<p>Use a product page for:</p>
-<ul>
-  <li>a service which is for NHS staff, suppliers or partners</li>
-  <li>an NHS platform or API on which other services are built</li>
-</ul>
+<p>Use a product page for your landing page (index page) if your digital product or service is for NHS staff, suppliers or partners and has its own domain.</p>
 
-<p>The page helps users find the service, see what it offers, and understand what they can do next. The next step could be to start using the service right away, to sign up to something or to find out more.</p>
+<p>Also, use a product page for an NHS platform or API on which other services are built, if it has its own domain.</p>
 
-<p>Use a product page to promote your service and its benefits.</p>
+<p>See <a href="https://notify.nhs.uk/">NHS Notify</a> for an example of a product page.</p>
 
-<p>If your service allows users to log in, use the logged-out page for the product page. Users can then log in from the product page, and you can return them to the product page after they log out.</p>
+<p>A product page helps users find your product or service, see what it offers, and understand what they can do next. The next step could be to start using it right away, to sign up to something or to find out more.</p>
+
+<p>Use a product page to explain and promote your product or service and its benefits. Even if NHS organisations must use it, tell your users what it does and how it can help them.</p>
 
 <p>If your service is an API, use the product page to describe the API and let users know how they can start using it.</p>
 
 <h2 id="when-not-to-use">When not to use a product page</h2>
 
-<p>Do not use a product page for public-facing services. Use a <a href="/design-system/patterns/start-page">start page</a> on the NHS website or another website instead.</p>
+<p>If your product or service does not have its own domain, you cannot use a product page. National digital products and services can use <a href="https://digital.nhs.uk/services/service-catalogue">NHS England's digital service catalogue</a> to publish information about what they offer.</p>
 
-<h2 id="what-to-include-on-a-product-page">What to include on a product page</h2>
+<p>Do not use a product page for products and services that patients or the public use directly. Use a <a href="/design-system/patterns/start-page">start page</a> on the NHS website or another website instead.</p>
 
-<p>Do research with your users (and potential users) to understand what information would help them decide whether to use your service. Keep a record of your user's common questions and aim to answer them on your product page.</p>
+<h2 id="how-to-use-a-product-page">How to use a product page</h2>
+
+<p>The blue "hero" section at the top uses a reversed <a href="/design-system/components/buttons">button</a> for the primary action. For example this could be to sign up, to log in, or to find out more.</p>
+
+<p>Add additional sections below the hero as needed. These could have blue, grey or white backgrounds.</p>
+
+<p>You may need to design some custom elements, for example if you want to <a href="#adding-an-illustration-to-the-hero">add an illustration</a> or testimonials from your existing users.</p>
+
+<p>If your product allows users to log in, let them do this from the product page and return them to the product page after they log out.</p>
+
+<h3 id="things-you-can-include-on-a-product-page">Things you can include on a product page</h3>
+
+<p>Do research with your users (and potential users) to understand what information would help them decide whether to use your product. Keep a record of your users' common questions and aim to answer them on your product page.</p>
 
 <p>You could include:</p>
 
 <ul>
-  <li>a short description of what the service does and who it is for</li>
-  <li>benefits of using the service</li>
-  <li>an illustration</li>
+  <li>a short description of what the product does and who it is for</li>
+  <li>benefits of using the product</li>
+  <li><a href="#adding-an-illustration-to-the-hero">an illustration</a></li>
   <li>how to get started</li>
   <li>a step by step summary of how it works</li>
-  <li>some stats on usage of your service</li>
+  <li>some statistics on usage of your product</li>
+  <li>testimonials</li>
   <li>support and contact information</li>
   <li>a roadmap of features recently added and planned for the future</li>
   <li>links to any guidance or further documentation</li>
 </ul>
-
-<p>The blue section at the top uses a reversed <a href="/design-system/components/buttons">button</a> for the primary action. For example this could be to sign up, to log in, or to find out more.</p>
-
-<p>Add additional sections below the blue section as needed. These could have blue, grey or white backgrounds.</p>
-
-<p>You may need to design some custom elements, for example if you want to include a diagram or testimonials from your existing users.</p>
-
-<h3 id="illustration">Illustrations</h3>
-
-<p>Adding an illustration to the top of your product page helps to differentiate it from other NHS products and reassure returning users they are in the right place. They can also help make your page more visually engaging.</p>
-
-<p>Your illustration should be exported as an SVG (scalable vector graphics) file for inclusion on the page, so that it will look crisp on high resolution screens.</p>
-
-<p>If you are using the Nunjucks macro, add the image by using the <code>image.src</code> option in the hero component.</p>
 
   {{ designExample({
     group: "patterns",
@@ -78,7 +75,23 @@
     type: "with-image"
   }) }}
 
-<h2 id="services-using-this-pattern">Services using this pattern</h2>
+<p>Your user research will tell you what information to include in your product or service and what information to put elsewhere. For example, national products and services can use <a href="https://digital.nhs.uk/services/service-catalogue">NHS England's digital service catalogue</a> to:</p>
+<ul>
+  <li>help users find out about their product or service</li>
+  <li>host onboarding guidance and technical documentation</li>
+</ul>
+
+<p>Avoid duplicating content as it confuses users and is difficult to maintain.</p>
+
+<h3 id="adding-an-illustration-to-the-hero">Adding an illustration to the hero</h3>
+
+<p>Adding an illustration helps to differentiate it from other NHS products and reassure returning users they are in the right place. They can also help make your page more visually engaging.</p>
+
+<p>Your illustration should be exported as an SVG (scalable vector graphics) file for inclusion on the page, so that it will look crisp on high resolution screens.</p>
+
+<p>If you are using the Nunjucks macro, add the image by using the <code>image.src</code> option in the hero component.</p>
+
+<h2 id="products-using-this-pattern">Products using this pattern</h2>
 
 <p>Product pages are being used by:</p>
 
