@@ -1,0 +1,115 @@
+{% extends "layouts/app-layout.njk" %}
+
+{% set pageTitle = "Designing for staff systems" %}
+{% set pageDescription = "How to use the NHS design system for products and services used by staff, such as clinicians or administrators." %}
+{% set pageSection = "Design system" %}
+{% set subSection = "Design system" %}
+{% set theme = "Guides" %}
+{% set dateUpdated = "December 2026" %}
+
+{% block beforeContent %}
+  {% include "design-system/_breadcrumb.njk" %}
+{% endblock %}
+
+{% block bodyContent %}
+  <p>This guide gives some guidance on using the NHS design system for products and services that are used by staff, for example clinicians or administrators. It does not cover everything.</p>
+
+  <h2 id="start-with-user-needs">Start with user needs</h2>
+  <p>Staff are users too. They may or may not:</p>
+  <ul>
+    <li>have low digital literacy</li>
+    <li>use assistive technology</li>
+    <li>use a low-powered device on a small screen</li>
+    <li>be confused by technical jargon</li>
+    <li>use the system very rarely</li>
+  </ul>
+  <p>Avoid making assumptions and instead research your users. Get to know their roles, tasks, current systems and processes. This research will allow you to design for their user needs.</p>
+
+  <h2 id="make-it-intuitive-and-accessible">Make it intuitive and accessible</h2>
+  <p>By focusing on what your users need and keeping interfaces and interactions as simple as possible, you can make the system intuitive. This avoids the need to rely on extensive training and user guides, while reducing errors.</p>
+  <p>Use the language your users are familiar with, but be careful assuming all users know the same acronyms and jargon.</p>
+  <p>You must still comply with the Equality Act 2010 and WCAG 2.2. Find out <a href="/accessibility/what-all-nhs-services-need-to-do">what all NHS services need to do about accessibility</a>.</p>
+
+  <h2 id="designing-more-complex-interfaces">Designing more complex interfaces</h2>
+  <p>When your user research shows a need, you may need to create complex interfaces, for example dashboards, to help staff do their jobs efficiently.</p>
+  <p>This section shows some ways you can support more complex interfaces and interactions using the design system.</p>
+
+  <h3 id="use-the-full-width-of-the-browser">Use the full width of the browser</h3>
+  <p>If your users are likely to have large displays and need to see more information on screen at once, you can override the default page width and use the full browser window instead.</p>
+  <p>Use the <a href="/design-system/styles/layout#fluid-container">fluid container</a> class <code>nhsuk-width-container-fluid</code> instead of <code>nhsuk-width-container</code>.</p>
+
+  {{ designExample({
+    group: "guides",
+    item: "designing-for-staff-systems",
+    type: "full-width"
+  }) }}
+
+  <h3 id="use-small-variants-of-components">Use small variants of components</h3>
+  <p>Some components have smaller variants:</p>
+  <ul>
+    <li><a href="/design-system/components/checkboxes#smaller-checkboxes">small checkboxes</a></li>
+    <li><a href="/design-system/components/radios#smaller-radios">small radios</a></li>
+    <li><a href="/design-system/components/buttons#smaller-buttons">small buttons</a></li>
+    <li><a href="/design-system/components/table#compact-table">compact tables</a></li>
+  </ul>
+
+  {{ designExample({
+    group: "guides",
+    item: "designing-for-staff-systems",
+    type: "smaller-components"
+  }) }}
+
+  <h3 id="optimise-for-speed-and-repetition">Optimise for speed and repetition</h3>
+  <p>If the same user completes a task many times, think about how you can reduce the time it takes.</p>
+  <p>For example, you could give them a link to repeat the same action again:</p>
+
+  {{ designExample({
+    group: "guides",
+    item: "designing-for-staff-systems",
+    type: "repeat-action"
+  }) }}
+
+  <p>Or provide specific buttons for each common action:</p>
+
+  {{ designExample({
+    group: "guides",
+    item: "designing-for-staff-systems",
+    type: "input-speed"
+  }) }}
+
+  <h3 id="more-than-one-thing-per-page">More than one thing per page</h3>
+  <p>You can <a href="/design-system/patterns/question-pages#asking-multiple-questions-on-a-page">group multiple questions on the same page</a> to speed up data entry. Make sure the grouped questions make sense together.</p>
+  <p>Grouping too many questions on the same page can make validation and <a href="/design-system/components/error-message">error messages</a> more complex and potentially confusing.</p>
+
+  {{ designExample({
+    group: "patterns",
+    item: "question-pages",
+    type: "multiple-questions"
+  }) }}
+
+  <h3 id="communicate-system-status-and-give-feedback">Communicate system status and give feedback</h3>
+  <p>When a user is doing many actions repeatedly, you can use <a href="/design-system/components/notification-banners#using-the-success-banner">success notification banners</a> instead of <a href="/design-system/patterns/confirmation-page">confirmation pages</a>.</p>
+
+  {{ designExample({
+    group: "components",
+    item: "notification-banners",
+    type: "success"
+  }) }}
+
+  <h2 id="extending-the-design-system">Extending the design system</h2>
+  <p>Start with what we have in the design system. It creates familiarity, which helps staff who often switch between multiple NHS systems and also use the NHS App and public services.</p>
+  <p>However, sometimes you will need to adapt components for your use case or create new components or patterns. We encourage this.</p>
+  <p>When you do this, make sure that you:</p>
+  <ul>
+    <li>check the <a href="/community-and-contribution/backlog-of-components-and-patterns">community backlog</a> to see whether it is already being worked on and for examples from other teams</li>
+    <li><a href="/community-and-contribution/feed-back-or-share-insights">feed back</a> your changes or new components and patterns, including your rationale and user research</li>
+    <li>namespace any new code, for example using <code>app-</code> and not <code>nhsuk-</code></li>
+  </ul>
+
+  <h2 id="further-reading">Further reading</h2>
+  <ul>
+    <li><a href="https://designnotes.blog.gov.uk/2015/09/25/design-principles-for-admin-interfaces/">Design principles for admin interfaces (GOV.UK Design Notes blog)</a></li>
+    <li><a href="https://design-system.dwp.gov.uk/get-started/internal-systems">Internal systems (DWP Design System)</a></li>
+    <li><a href="https://digital.nhs.uk/blog/design-matters/2026/one-design-system-is-better-than-2">One design system is better than 2 (NHS England Design Matters blog)</a></li>
+  </ul>
+{% endblock %}

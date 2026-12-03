@@ -12,7 +12,7 @@
 {% endblock %}
 
 {% block header %}
-  {{ header() }}
+  {{ header({ containerClasses: containerClasses }) }}
 {% endblock %}
 
 {% block beforeContent %}{% endblock %}
@@ -22,7 +22,7 @@
 {% endblock %}
 
 {% block footer %}
-  {{ footer() }}
+  {{ footer({ containerClasses: containerClasses }) }}
 {% endblock %}
 
 {% block bodyEnd %}

@@ -1,0 +1,36 @@
+{% from "button/macro.njk" import button %}
+{% from "card/macro.njk" import card %}
+
+{% set annotationTypes = [
+  "Ill-defined mass",
+  "Well-defined mass",
+  "Microcalcification",
+  "Asymmetric density",
+  "Architectural distortion",
+  "Lymph node",
+  "Other"
+] %}
+
+{% set cardContentHtml %}
+  <div class="nhsuk-button-group nhsuk-button-group--small">
+    {% for annotationType in annotationTypes %}
+      {{ button({
+        text: annotationType,
+        variant: "secondary",
+        small: true,
+        name: "addAnnotationSideType",
+        value: "right|" ~ annotationType
+      }) }}
+    {% endfor %}
+  </div>
+{% endset %}
+
+{{ card({
+  heading: {
+    text: "Right breast annotations",
+    size: "s"
+  },
+  description: {
+    html: cardContentHtml
+  }
+}) }}

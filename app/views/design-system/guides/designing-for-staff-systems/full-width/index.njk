@@ -1,0 +1,136 @@
+---
+previewLayout: design-example-wrapper-full
+containerClasses: nhsuk-width-container-fluid
+---
+
+{% from "tables/macro.njk" import table %}
+{% from "tag/macro.njk" import tag %}
+
+<div class="nhsuk-width-container-fluid">
+  <main class="nhsuk-main-wrapper nhsuk-main-wrapper--s" id="maincontent">
+    <h1 class="nhsuk-heading-l">Today's clinic</h1>
+
+    {{ table({
+      caption: {
+        text: "Patients booked in for 3 December 2026",
+        size: "s"
+      },
+      compact: true,
+      head: [
+        {
+          text: "Time"
+        },
+        {
+          text: "Name"
+        },
+        {
+          text: "NHS number"
+        },
+        {
+          text: "Date of birth"
+        },
+        {
+          text: "Appointment type"
+        },
+        {
+          text: "Clinician"
+        },
+        {
+          text: "Status"
+        },
+        {
+          html: "<span class=\"nhsuk-u-visually-hidden\">Action</span>"
+        }
+      ],
+      rows: [
+        [
+          {
+            text: "9:00am"
+          },
+          {
+            text: "Jane Smith"
+          },
+          {
+            text: "485 777 3456"
+          },
+          {
+            text: "14 March 1958"
+          },
+          {
+            text: "Flu vaccination"
+          },
+          {
+            text: "Dr A Patel"
+          },
+          {
+            html: tag({
+              text: "Checked in",
+              classes: "nhsuk-tag--green"
+            })
+          },
+          {
+            html: "<a href=\"#\">View<span class=\"nhsuk-u-visually-hidden\"> Jane Smith</span></a>"
+          }
+        ],
+        [
+          {
+            text: "9:15am"
+          },
+          {
+            text: "Ahmed Khan"
+          },
+          {
+            text: "943 476 5919"
+          },
+          {
+            text: "2 July 1971"
+          },
+          {
+            text: "Blood test"
+          },
+          {
+            text: "Nurse B Jones"
+          },
+          {
+            html: tag({
+              text: "Waiting",
+              classes: "nhsuk-tag--blue"
+            })
+          },
+          {
+            html: "<a href=\"#\">View<span class=\"nhsuk-u-visually-hidden\"> Ahmed Khan</span></a>"
+          }
+        ],
+        [
+          {
+            text: "9:30am"
+          },
+          {
+            text: "Maria Lopez"
+          },
+          {
+            text: "401 023 2137"
+          },
+          {
+            text: "25 November 1990"
+          },
+          {
+            text: "Review"
+          },
+          {
+            text: "Dr A Patel"
+          },
+          {
+            html: tag({
+              text: "Not arrived",
+              classes: "nhsuk-tag--grey"
+            })
+          },
+          {
+            html: "<a href=\"#\">View<span class=\"nhsuk-u-visually-hidden\"> Maria Lopez</span></a>"
+          }
+        ]
+      ]
+    }) }}
+  </main>
+</div>

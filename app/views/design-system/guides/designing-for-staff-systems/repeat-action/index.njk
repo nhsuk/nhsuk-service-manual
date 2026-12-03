@@ -1,0 +1,36 @@
+{% from "button/macro.njk" import button %}
+{% from "radios/macro.njk" import radios %}
+
+<form action="/record-vaccinations/what-next" method="post" novalidate>
+  {{ radios({
+    fieldset: {
+      legend: {
+        text: "What would you like to record now?",
+        size: "m"
+      }
+    },
+    idPrefix: "next-step",
+    name: "nextStep",
+    items: [
+      {
+        value: "same-patient-another-vaccination",
+        text: "Jodie Brown’s next vaccination"
+      },
+      {
+        value: "same-vaccination-another-patient",
+        text: "A COVID-19 vaccination for another patient"
+      },
+      {
+        value: "different-vaccination-another-patient",
+        text: "A different vaccination for another patient"
+      }
+    ]
+  }) }}
+
+  <div class="nhsuk-button-group">
+    {{ button({
+      text: "Continue",
+      type: "submit"
+    }) }}
+  </div>
+</form>
