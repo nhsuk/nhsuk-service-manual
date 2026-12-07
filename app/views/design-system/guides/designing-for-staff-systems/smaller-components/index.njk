@@ -23,7 +23,7 @@ previewLayout: design-example-wrapper-full
               element: "p"
             },
             size: "l",
-            level: 2
+            level: 1
           }) }}
         </div>
       </div>
@@ -173,18 +173,18 @@ previewLayout: design-example-wrapper-full
           }) }}
 
           {{ button({
-            text: "Clear filters",
+            text: "Reset filters",
             small: true,
             variant: "secondary"
           }) }}
         </div>
       </aside>
 
-      <div class="nhsuk-grid-column-two-thirds nhsuk-u-margin-bottom-2">
+      <div class="nhsuk-grid-column-two-thirds">
         {{ heading({
           text: "Coverage by year between 2013 – 2025",
           size: "m",
-          level: 4
+          level: 2
         }) }}
 
         {{ table({
@@ -195,6 +195,7 @@ previewLayout: design-example-wrapper-full
           },
           firstCellIsHeader: true,
           scroll: true,
+          compact: true,
           head: [
             {
               text: "Nation"
@@ -424,6 +425,7 @@ previewLayout: design-example-wrapper-full
           },
           firstCellIsHeader: true,
           scroll: true,
+          compact: true,
           head: [
             {
               text: "Nation"

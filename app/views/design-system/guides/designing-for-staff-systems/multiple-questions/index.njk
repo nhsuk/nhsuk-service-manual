@@ -1,0 +1,48 @@
+---
+previewLayout: design-example-wrapper-full
+---
+
+{% extends "layouts/design-example-wrapper-full-layout.njk" %}
+
+{% from "button/macro.njk" import button %}
+{% from "date-input/macro.njk" import dateInput %}
+{% from "input/macro.njk" import input %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+      <h1 class="nhsuk-heading-l">Add batch</h1>
+      <p>If you get several batches with the same number and expiry date, you only need to add the details here once.</p>
+
+      <form action="/vaccines/check" method="post" novalidate>
+        {{ input({
+          label: {
+            text: "Batch number",
+            size: "s"
+          },
+          hint: {
+            text: "For example, XX123456"
+          },
+          id: "batch-number",
+          name: "batchNumber",
+          width: 20
+        }) }}
+
+        {{ dateInput({
+          fieldset: {
+            legend: {
+              text: "Expiry date",
+              size: "s"
+            }
+          },
+          id: "batchExpiryDate",
+          namePrefix: "batchExpiryDate"
+        }) }}
+
+        {{ button({
+          text: "Continue"
+        }) }}
+      </form>
+    </div>
+  </div>
+{% endblock %}

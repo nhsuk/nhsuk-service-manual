@@ -12,10 +12,12 @@ containerClasses: nhsuk-width-container-fluid
 
     {{ table({
       caption: {
-        text: "Patients booked in for 3 December 2026",
+        text: "Monday 7 December 2026",
         size: "s"
       },
       compact: true,
+      scroll: true,
+      responsive: true,
       head: [
         {
           text: "Time"
@@ -30,16 +32,17 @@ containerClasses: nhsuk-width-container-fluid
           text: "Date of birth"
         },
         {
-          text: "Appointment type"
+          text: "Vaccines booked"
         },
         {
-          text: "Clinician"
+          text: "Contact information"
         },
         {
           text: "Status"
-        },
+        }
+        ,
         {
-          html: "<span class=\"nhsuk-u-visually-hidden\">Action</span>"
+          html: "Action"
         }
       ],
       rows: [
@@ -48,28 +51,31 @@ containerClasses: nhsuk-width-container-fluid
             text: "9:00am"
           },
           {
-            text: "Jane Smith"
+            html: "SMITH, Jane"
           },
           {
             text: "485 777 3456"
           },
           {
-            text: "14 March 1958"
+            html: "14 March 1958<br><span class=\"nhsuk-u-secondary-text-colour\">68 years old</span>"
           },
           {
-            text: "Flu vaccination"
+            html: "<ul class=\"nhsuk-list\">
+                    <li class=\"nhsuk-u-margin-bottom-0\">COVID-19</li>
+                    <li class=\"nhsuk-u-margin-bottom-0\">Flu</li>
+                  </ul>"
           },
           {
-            text: "Dr A Patel"
+            html: "07700 900 710<br>jane.smith@internet.com"
           },
           {
             html: tag({
-              text: "Checked in",
+              text: "Completed",
               classes: "nhsuk-tag--green"
             })
           },
           {
-            html: "<a href=\"#\">View<span class=\"nhsuk-u-visually-hidden\"> Jane Smith</span></a>"
+            html: "<a href=\"#\">Edit<span class=\"nhsuk-u-visually-hidden\"> Jane Smith</span></a>"
           }
         ],
         [
@@ -77,28 +83,28 @@ containerClasses: nhsuk-width-container-fluid
             text: "9:15am"
           },
           {
-            text: "Ahmed Khan"
+            html: "KHAN, Ahmed"
           },
           {
             text: "943 476 5919"
           },
           {
-            text: "2 July 1971"
+            html: "16 April 1969<br><span class=\"nhsuk-u-secondary-text-colour\">57 years old</span>"
           },
           {
-            text: "Blood test"
+            text: "COVID-19"
           },
           {
-            text: "Nurse B Jones"
+            html: "07647 351 897"
           },
           {
             html: tag({
-              text: "Waiting",
+              text: "Scheduled",
               classes: "nhsuk-tag--blue"
             })
           },
           {
-            html: "<a href=\"#\">View<span class=\"nhsuk-u-visually-hidden\"> Ahmed Khan</span></a>"
+            html: "<a href=\"#\">Edit<span class=\"nhsuk-u-visually-hidden\"> Ahmed Khan</span></a>"
           }
         ],
         [
@@ -106,28 +112,31 @@ containerClasses: nhsuk-width-container-fluid
             text: "9:30am"
           },
           {
-            text: "Maria Lopez"
+            html: "LOPEZ, Maria"
           },
           {
             text: "401 023 2137"
           },
           {
-            text: "25 November 1990"
+            html: "25 November 1990<br><span class=\"nhsuk-u-secondary-text-colour\">36 years old</span>"
           },
           {
-            text: "Review"
+            html: "<ul class=\"nhsuk-list\">
+                      <li class=\"nhsuk-u-margin-bottom-0\">COVID-19</li>
+                      <li class=\"nhsuk-u-margin-bottom-0\">RSV</li>
+                  </ul>"
           },
           {
-            text: "Dr A Patel"
+            html: "07750 704 620<br>maria.lopez@internet.com"
           },
           {
             html: tag({
-              text: "Not arrived",
-              classes: "nhsuk-tag--grey"
+              text: "Scheduled",
+              classes: "nhsuk-tag--blue"
             })
           },
           {
-            html: "<a href=\"#\">View<span class=\"nhsuk-u-visually-hidden\"> Maria Lopez</span></a>"
+            html: "<a href=\"#\">Edit<span class=\"nhsuk-u-visually-hidden\"> Maria Lopez</span></a>"
           }
         ]
       ]
