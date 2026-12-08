@@ -10,9 +10,59 @@
 
 {% block bodyContent %}
 
+<h2>December 2026</h2>
+
+{% set contentHtml202612 %}
+  <p>Updated or added entries in the A to Z of NHS health writing for <a href="/content/a-to-z-of-nhs-health-writing#family-and-carer-access">family and carer access (proxy access)</a>, <a href="/content/a-to-z-of-nhs-health-writing#nhs-account">NHS account</a>, <a href="/content/a-to-z-of-nhs-health-writing#nhs-app">NHS app</a>, <a href="/content/a-to-z-of-nhs-health-writing#online-services">online services</a> and <a href="/content/a-to-z-of-nhs-health-writing#pregnancy">pregnancy</a>, with linking "see" references</p>
+  <p>Updated guidance on repeating the unit of <a href="/content/numbers-measurements-dates-time#measurements">measurement</a> in lists and ranges when writing about weight, volume or time</p>
+  <p>Corrected information about <a href="/content/a-to-z-of-nhs-health-writing#nhs-number">NHS numbers</a> reserved for testing</p>
+  <p>Removed abbreviation NHSE from entry for <a href="/content/a-to-z-of-nhs-health-writing#nhs-england">NHS England</a></p>
+{% endset %}
+
+{% set designHtml202612 %}
+  <p>Updated example in <a href="/design-system/patterns/start-page">start page pattern</a></p>
+  <p>Improved signposting from <a href="/design-system/components/card">card component</a> to <a href="/design-system/patterns/help-users-decide-when-and-where-to-get-care">care cards</a></p>
+  <p>Made it clearer how and where to add content in the <a href="/design-system/components/panel">panel component</a> and <a href="/design-system/patterns/confirmation-page">confirmation page</a></p>
+  <p>Removed broken link and reference to British Dyslexia Association from <a href="/design-system/styles/colour">colour page</a></p>
+{% endset %}
+
+{{ table({
+  caption: {
+    text: "Updates to the service manual in December 2026",
+    classes: "nhsuk-u-visually-hidden"
+  },
+  head: [
+    {
+      text: "Section",
+      width: "one-quarter"
+    },
+    {
+      text: "Update"
+    }
+  ],
+  rows: [
+    [
+      {
+        text: "Content guide"
+      },
+      {
+        html: contentHtml202612
+      }
+    ],
+    [
+      {
+        text: "Design system"
+      },
+      {
+        html: designHtml202612
+      }
+    ]
+  ]
+}) }}
+
 <h2>November 2026</h2>
 
-{% set designHtml202610 %}
+{% set designHtml202611 %}
   <p>Updated <a href="/design-system/components/search-input">search input component</a> after user research</p>
   <p>Added a hint text example to the <a href="/design-system/components/file-upload">file upload component</a> with guidance on file types and sizes</p>
   <p>Added hidden text to the <a href="/design-system/components/buttons#warning-buttons">warning button</a> with guidance on not relying on users seeing the red colour</p>
@@ -42,7 +92,7 @@
         text: "Design system"
       },
       {
-        html: designHtml202610
+        html: designHtml202611
       }
     ]
   ]

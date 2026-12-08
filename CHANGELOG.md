@@ -1,5 +1,21 @@
 # NHS digital service manual Changelog
 
+## 8.16.0 – 10 December 2026
+
+:new: **New features**
+
+- Update or add entries in the A to Z of NHS health writing for family and carer access (proxy access), NHS account, NHS app, online services and pregnancy, with linking "see" references
+- Update guidance on repeating the unit of measurement in lists and ranges when writing about weight, volume or time
+
+:wrench: **Maintenance**
+
+- Update example in start page pattern
+- Improve signposting from card component to care cards
+- Make it clearer how and where to add content in panel component and confirmation page
+- Correct information about NHS numbers reserved for testing
+- Remove abbreviation NHSE from entry for NHS England
+- Remove broken link and reference to British Dyslexia Association from colours page
+
 ## 8.15.1 - 10 November 2026
 
 :wrench: **Maintenance**
