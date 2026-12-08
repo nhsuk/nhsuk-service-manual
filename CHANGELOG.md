@@ -1,6 +1,6 @@
 # NHS digital service manual Changelog
 
-## TBC
+## 8.16.0 – 10 December 2026
 
 :new: **New features**
 
