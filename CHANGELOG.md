@@ -1,11 +1,25 @@
 # NHS digital service manual Changelog
 
-## TBC December 2026?
+## TBC
 
 :new: **New features**
 
 - Update or add entries in the A to Z of NHS health writing for: family and carer access (proxy access), NHS account, NHS app, online services and pregnancy, with linking "see" references
 - Update guidance on repeating the unit of measurement in lists and ranges when writing about weight, volume or time
+
+:wrench: **Maintenance**
+
+- Remove broken link and reference to British Dyslexia Association
+- Improve signposting from card component to care cards
+- Clarify how and where to add content in panel component and confirmation page
+- Correct info about NHS numbers reserved for testing
+- Remove abbreviation NHSE from entry for NHS England
+
+## 8.15.1 - 10 November 2026
+
+:wrench: **Maintenance**
+
+- Install latest version of NHS.UK frontend (10.7.2)
 
 ## 8.15.0 - 2 November 2026
 

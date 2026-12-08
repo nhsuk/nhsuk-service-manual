@@ -9,7 +9,6 @@ previewLayout: design-example-wrapper-full
 {% from "inset-text/macro.njk" import insetText %}
 
 {% set mainClasses = "nhsuk-main-wrapper--s" %}
-{% set dummyNhsNumber = "999 123 4567" %}
 
 {% block beforeContent %}
   {{ breadcrumb({
@@ -21,10 +20,6 @@ previewLayout: design-example-wrapper-full
       {
         href: "#",
         text: "NHS services"
-      },
-      {
-        href: "#",
-        text: "Online services"
       }
     ]
   }) }}
@@ -34,34 +29,19 @@ previewLayout: design-example-wrapper-full
   <div class="nhsuk-grid-row">
     <div class="nhsuk-grid-column-two-thirds">
 
-      <h1 class="nhsuk-heading-xl">Find your NHS number</h1>
-      <p>Use this service to get your NHS number.</p>
-      <p>Your NHS number is a 10 digit number, like <span class="nhsuk-u-nowrap">{{dummyNhsNumber}}</span>.</p>
-      <p>You do not need to know your NHS number to use NHS services, but it can be useful to have it.</p>
-
-      {% set insetTextHtml %}
-        <p>You can also get your NHS number in your <a href="#">NHS account</a>.</p>
-      {% endset %}
-
-      {{ insetText({
-        html: insetTextHtml
-      }) }}
-
-      <h2 class="nhsuk-heading-l"> Who can use this service</h2>
-      <p>You can use this service if you live in England.</p>
-      <p>You can also use this service for someone else.</p>
-
-      <h2 class="nhsuk-heading-l">Before you start</h2>
-      <p>You will need your:</p>
-      <ul class="nhsuk-list nhsuk-list--bullet">
-        <li>full name</li>
-        <li>date of birth</li>
-        <li>postcode of the address you've registered at a GP surgery with</li>
+      <h1 class="nhsuk-heading-xl">Register with a GP surgery: Anywhere Medical Centre</h1>
+      <p>Use this service to register yourself or someone else with a GP surgery for the first time or to transfer to a new GP surgery.</p>
+      <p>Do not use this service if you:</p>
+      <ul>
+        <li>need medical help right now – instead visit <a href="#">NHS 111 online</a></li>
+        <li>want to make an urgent appointment – instead contact your current GP</li>
       </ul>
+      <h2 class="nhsuk-heading-l">How long it takes</h2>
+      <p>It takes around 15 minutes to complete a registration.</p>
+      <p>Your preferred GP surgery should register you within 1 to 5 working days of receiving your details.</p>
 
-      <p>You will have your NHS number sent to you by text, email or letter.</p>
-      <p>If you're using this service for someone else, enter their details. They will be sent their NHS number.</p>
-
+      <h2 class="nhsuk-heading-l">Before you start</h2>  
+ 
       <p>By using this service you agree to our <a href="#">terms of use</a> and confirm that you have read the <a href="#">privacy policy</a>.</p>
 
       {{ button({
@@ -69,12 +49,12 @@ previewLayout: design-example-wrapper-full
         href: "#"
       }) }}
 
-      <h2 class="nhsuk-heading-m">Other ways to get your NHS number</h2>
-      <p>If you cannot get your NHS number online you can:</p>
-      <ul class="nhsuk-list nhsuk-list--bullet">
-        <li>find it on any letter from the NHS like a prescription or appointment letter</li>
-        <li>call your GP surgery and ask them for your number</li>
+      <h2 class="nhsuk-heading-l">Other ways to register</h2>
+      <ul>
+        <li>Fill in the <a href="#">Register with a GP surgery paper form (PDF only, 457 KB, 8 pages)</a> and take it to the surgery you want to join.</li>
+        <li>Contact the surgery you want to join directly.</li>
       </ul>
+      <p>You can view <a href="#">guidance about how to register with a GP</a>.</p>
 
     </div>
   </div>
