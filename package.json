@@ -1,6 +1,6 @@
 {
   "name": "nhsuk-service-manual",
-  "version": "8.15.1",
+  "version": "8.16.0",
   "description": "NHS digital service manual",
   "engines": {
     "node": "^26.13.0",
