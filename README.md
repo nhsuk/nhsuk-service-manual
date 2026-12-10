@@ -28,33 +28,44 @@ To do so, click the 'Code' button on GitHub, and select the 'Codespaces' tab fro
 
 #### Review
 
-Code pushed to a branch starting with `review/1-` will deploy on the [review/1 environment](https://nhsuk-service-manual-review-wa-1-dev-uks.azurewebsites.net/).
-
-Code pushed to a branch starting with `review/2-` will deploy on the [review/2 environment](https://nhsuk-service-manual-review-wa-2-dev-uks.azurewebsites.net/).
-
-Code pushed to a branch starting with `review/3-` will deploy on the [review/3 environment](https://nhsuk-service-manual-review-wa-3-dev-uks.azurewebsites.net/).
-
-#### Development
-
-Code pushed to a branch starting with `dev/` will deploy on the [development environment](https://nhsuk-service-manual-wa-dev-uks.azurewebsites.net/).
-
-#### User Testing
-
-Code pushed to a branch starting with `user/` will deploy on the [user testing environment](https://nhsuk-service-manual-usertesting-wa-dev-uks.azurewebsites.net/).
+Pull request branches are automatically deployed to Heroku.
 
 #### Staging
 
-Used for very final checks before changes are pushed to the live website.
+The staging environment is used for testing changes before they are deployed to the production environment.
 
-Code pushed to the `main` branch will deploy to the [Staging environment](https://nhsuk-service-manual-dev-uks.azurewebsites.net/).
+- https://nhsuk-servicemanual-web-stag-uks.azurewebsites.net
 
-#### Live
+#### Production
 
-The live NHS digital service manual website, accessible to the public.
+The production environment is the live NHS digital service manual website, accessible to the public.
 
-Git tags created using SEMVER format `v0.0.0` will deploy to the [Live environment](https://service-manual.nhs.uk/). (Note: Live is behind a server side cache which results in changes not appearing immediately.)
+Git tags created in [Semantic Versioning (SemVer)](https://semver.org) format `v13.15.1` can be deployed to the production environment.
 
-### Release to live
+(Note: Production uses an Akamai cache which results in changes not appearing immediately once deployed)
+
+- https://service-manual.nhs.uk (with cache)
+- https://nhsuk-servicemanual-web-prod-uks.azurewebsites.net (without cache)
+
+### Preparing to release
+
+Prepare all pull requests for release, including:
+
+1. Update the [CHANGELOG](https://github.com/nhsuk/nhsuk-service-manual/blob/main/CHANGELOG.md) release entry, for example `## 13.15.1 – 10 December 2026`
+2. Update the [package.json](https://github.com/nhsuk/nhsuk-service-manual/blob/main/package.json) and [package-lock.json](https://github.com/nhsuk/nhsuk-service-manual/blob/main/package-lock.json) versions with `npm version 13.15.1 --no-git-tag-version`
+
+Once prepared:
+
+1. Merge all release pull requests to the `main` branch.
+2. Wait for the [Pull request workflow](https://github.com/nhsuk/nhsuk-service-manual/actions/workflows/pull-request.yml) to complete successfully.
+3. Run the [App deploy workflow](https://github.com/nhsuk/nhsuk-service-manual-infra/actions/workflows/deploy-app.yml) without a release tag to deploy the latest `main` branch to the [staging environment](https://nhsuk-servicemanual-web-stag-uks.azurewebsites.net/).
+4. Test the [staging environment](https://nhsuk-servicemanual-web-stag-uks.azurewebsites.net/) before releasing.
+
+### Releasing
+
+The service manual website is always released to the [staging environment](https://nhsuk-servicemanual-web-stag-uks.azurewebsites.net/) and optionally released to the [production environment](https://nhsuk-servicemanual-web-prod-uks.azurewebsites.net/).
+
+Create a GitHub release to tag the `main` branch with the release version:
 
 1. Visit the [GitHub releases page](https://github.com/nhsuk/nhsuk-service-manual/releases) and [draft a new release](https://github.com/nhsuk/nhsuk-service-manual/releases/new).
 2. Enter the tag version, using the same version as in the [CHANGELOG](https://github.com/nhsuk/nhsuk-service-manual/blob/main/CHANGELOG.md) and [package.json](https://github.com/nhsuk/nhsuk-service-manual/blob/main/package.json#L3) files, prefixed with a `v`. For example `v13.15.1`.
@@ -64,9 +75,14 @@ Git tags created using SEMVER format `v0.0.0` will deploy to the [Live environme
 6. Leave "This is a pre-release" unticked.
 7. Leave "Create a discussion for this release" unticked.
 8. Then click the Publish release button.
-9. After a couple of minutes the Azure Pipeline will complete and the release will start.
 
-### Code Analysis
+Once the release has been published:
+
+1. Run the [App deploy workflow](https://github.com/nhsuk/nhsuk-service-manual-infra/actions/workflows/deploy-app.yml) in the [infrastructure and deployment repository](https://github.com/nhsuk/nhsuk-service-manual-infra) with the release tag, for example `v13.15.1`, to deploy to the [staging environment](https://nhsuk-servicemanual-web-stag-uks.azurewebsites.net/)
+2. Approve the production stage of the [App deploy workflow](https://github.com/nhsuk/nhsuk-service-manual-infra/actions/workflows/deploy-app.yml) to deploy to the [production environment](https://nhsuk-servicemanual-web-prod-uks.azurewebsites.net/).
+3. Test the [production environment](https://nhsuk-servicemanual-web-prod-uks.azurewebsites.net/) then flush the Akamai cache for any changed pages to appear on https://service-manual.nhs.uk.
+
+### Code analysis
 
 Code analysis results can be found in [SonarQube](https://sonarcloud.io/project/overview?id=nhsuk-service-manual).
 
