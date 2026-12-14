@@ -12,21 +12,20 @@
 {% endblock %}
 
 {% block bodyContent %}
-  <p>This guide gives some guidance on using the NHS design system for products and services that are used by staff, for example clinicians or administrators. It does not cover everything.</p>
-
   <h2 id="start-with-user-needs">Start with user needs</h2>
   <p>Staff are users too. They may or may not:</p>
   <ul>
     <li>have low digital literacy</li>
     <li>use assistive technology</li>
-    <li>use a low-powered device on a small screen</li>
+    <li>use a slow device with a small screen</li>
+    <li>have a slow or unreliable internet connection</li>
     <li>be confused by technical jargon</li>
     <li>use the system very rarely</li>
   </ul>
-  <p>Avoid making assumptions and instead research your users. Get to know their roles, tasks, current systems and processes. This research will allow you to design for their user needs.</p>
+  <p>Avoid making assumptions and instead research your users. Observe them in their usual environment, working with their own tools, using workarounds, switching contexts and handling interruptions. Get to know their roles, tasks, current systems and processes. This research will allow you to design for their user needs.</p>
 
   <h2 id="make-it-intuitive-and-accessible">Make it intuitive and accessible</h2>
-  <p>By focusing on what your users need and keeping interfaces and interactions as simple as possible, you can make the system intuitive. This avoids the need to rely on extensive training and user guides, while reducing errors.</p>
+  <p>By focusing on what your users need and keeping interfaces and interactions as simple as possible, you can make the system intuitive. This avoids the need to rely on training and user guides, while reducing errors.</p>
   <p>Use the language your users are familiar with, but be careful assuming all users know the same acronyms and jargon.</p>
   <p>You must still comply with the Equality Act 2010 and WCAG 2.2. Find out <a href="/accessibility/what-all-nhs-services-need-to-do">what all NHS services need to do about accessibility</a>.</p>
 
@@ -77,7 +76,16 @@
     type: "input-speed"
   }) }}
 
-  <h3 id="more-than-one-thing-per-page">More than one thing per page</h3>
+  <h3 id="confirm-unusual-actions">Confirm unusual actions</h3>
+  <p>For actions that are unusual or potentially risky, provide a clear confirmation step.</p>
+
+  {{ designExample({
+    group: "guides",
+    item: "designing-for-staff-systems",
+    type: "confirm-unusual-actions"
+  }) }}
+
+  <h3 id="more-than-one-thing-per-page">More than 1 thing per page</h3>
   <p>You can <a href="/design-system/patterns/question-pages#asking-multiple-questions-on-a-page">group multiple questions on the same page</a> to speed up data entry. Make sure the grouped questions make sense together.</p>
   <p>Grouping too many questions on the same page can make validation and <a href="/design-system/components/error-message">error messages</a> more complex and potentially confusing.</p>
 
@@ -97,13 +105,14 @@
   }) }}
 
   <h2 id="extending-the-design-system">Extending the design system</h2>
-  <p>Start with what we have in the design system. It creates familiarity, which helps staff who often switch between multiple NHS systems and also use the NHS App and public services.</p>
+  <p>Start with what we have in the design system. It creates familiarity, which helps staff who often switch between multiple NHS systems and also use the NHS app and public services.</p>
   <p>However, sometimes you will need to adapt components for your use-case or create new components or patterns. We encourage this.</p>
   <p>When you do this, make sure that you:</p>
   <ul>
     <li>check the <a href="/community-and-contribution/backlog-of-components-and-patterns">community backlog</a> to see whether it is already being worked on and for examples from other teams</li>
     <li><a href="/community-and-contribution/feed-back-or-share-insights">feed back</a> your changes or new components and patterns, including your rationale and user research</li>
-    <li>namespace any new code, for example using <code>app-</code> and not <code>nhsuk-</code></li>
+    {# <li>namespace any new code, for example using <code>app-</code> and not <code>nhsuk-</code></li> #}
+    <li>if you write any new code, make sure to namespace it, for example using <code>app-</code>, to avoid conflicts with <code>nhsuk-</code></li>
   </ul>
 
   <h2 id="further-reading">Further reading</h2>

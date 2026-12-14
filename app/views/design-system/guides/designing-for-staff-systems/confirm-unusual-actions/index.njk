@@ -1,0 +1,48 @@
+---
+previewLayout: design-example-wrapper-full
+---
+
+{% extends "layouts/design-example-wrapper-full-layout.njk" %}
+
+{% from "back-link/macro.njk" import backLink %}
+{% from "button/macro.njk" import button %}
+{% from "panel/macro.njk" import panel %}
+
+{% set mainClasses = "nhsuk-main-wrapper--s" %}
+
+{% block beforeContent %}
+  {{ backLink({
+    href: "#",
+    text: "Back"
+  }) }}
+{% endblock %}
+
+{% block content %}
+  <div class="nhsuk-grid-row">
+    <div class="nhsuk-grid-column-two-thirds">
+
+      {% set panelHtml %}
+        <p>This batch has already been used, you will have to update individual vaccine records to reassign them.</p>
+
+        <p>This cannot be undone.</p>
+        <div class="nhsuk-button-group">
+          {{ button({
+            text: "Delete vaccine batch",
+            href: "#",
+            variant: "reverse"
+          }) }}
+        </div>
+      {% endset %}
+
+      {{ panel({
+        heading: {
+          html: "Confirm you want to delete: <br> Flu batch GR123456 ",
+          size: "l"
+        },
+        html: panelHtml,
+        variant: "interruption"
+      }) }}
+
+    </div>
+  </div>
+{% endblock %}
