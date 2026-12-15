@@ -19,30 +19,32 @@ previewLayout: design-example-wrapper-full
 
 {% block content %}
   <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-two-thirds">
+    <div class="nhsuk-grid-column-full">
+      <div class="nhsuk-u-reading-width">
 
-      {% set panelHtml %}
-        <p>They had a COVID-19 vaccine on 25 December 2025.</p>
-        <p>For most people, the minimum recommended gap between COVID-19 vaccine doses is 3 months.</p>
-        <div class="nhsuk-button-group">
-          {{ button({
-            text: "Continue anyway",
-            href: "#",
-            variant: "reverse"
-          }) }}
-          <a href="#">Cancel</a>
-        </div>
-      {% endset %}
+        {% set panelHtml %}
+          <p>They had a COVID-19 vaccine on 25 December 2025.</p>
+          <p>For most people, the minimum recommended gap between COVID-19 vaccine doses is 3 months.</p>
+          <div class="nhsuk-button-group">
+            {{ button({
+              text: "Continue anyway",
+              href: "#",
+              variant: "reverse"
+            }) }}
+            <a href="#">Cancel</a>
+          </div>
+        {% endset %}
 
-      {{ panel({
-        heading: {
-          text: "Jodie Brown had a COVID-19 vaccine less than 3 months ago",
-          size: "l"
-        },
-        html: panelHtml,
-        variant: "interruption"
-      }) }}
+        {{ panel({
+          heading: {
+            text: "Jodie Brown had a COVID-19 vaccine less than 3 months ago",
+            size: "l"
+          },
+          html: panelHtml,
+          variant: "interruption"
+        }) }}
 
+      </div>
     </div>
   </div>
 {% endblock %}
