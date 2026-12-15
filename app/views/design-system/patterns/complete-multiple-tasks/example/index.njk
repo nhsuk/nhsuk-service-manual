@@ -9,119 +9,121 @@ previewLayout: design-example-wrapper-full
 
 {% block content %}
   <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-two-thirds">
+    <div class="nhsuk-grid-column-full">
+      <div class="nhsuk-u-reading-width">
 
-      <h1 class="nhsuk-heading-l">Service name</h1>
+        <h1 class="nhsuk-heading-l">Service name</h1>
 
-      <h2 class="nhsuk-heading-m">Your details</h2>
+        <h2 class="nhsuk-heading-m">Your details</h2>
 
-      {{ taskList({
-        idPrefix: "your-details",
-        items: [
-          {
-            heading: {
-              text: "Name"
+        {{ taskList({
+          idPrefix: "your-details",
+          items: [
+            {
+              heading: {
+                text: "Name"
+              },
+              href: "#",
+              status: {
+                tag: {
+                  text: "Completed",
+                  border: false,
+                  colour: false,
+                  classes: "nhsuk-u-font-weight-normal"
+                }
+              }
             },
-            href: "#",
-            status: {
-              tag: {
-                text: "Completed",
-                border: false,
-                colour: false,
-                classes: "nhsuk-u-font-weight-normal"
+            {
+              heading: {
+                text: "Contact details"
+              },
+              href: "#",
+              status: {
+                tag: {
+                  text: "Incomplete",
+                  colour: "blue"
+                }
               }
             }
-          },
-          {
-            heading: {
-              text: "Contact details"
-            },
-            href: "#",
-            status: {
-              tag: {
-                text: "Incomplete",
-                colour: "blue"
-              }
-            }
-          }
-        ]
-      }) }}
+          ]
+        }) }}
 
-      <h2 class="nhsuk-heading-m">Your health</h2>
-      {{ taskList({
-        idPrefix: "your-health",
-        items: [
-          {
-            heading: {
-              text: "Physical activity"
+        <h2 class="nhsuk-heading-m">Your health</h2>
+        {{ taskList({
+          idPrefix: "your-health",
+          items: [
+            {
+              heading: {
+                text: "Physical activity"
+              },
+              href: "#",
+              status: {
+                tag: {
+                  text: "Completed",
+                  border: false,
+                  colour: false,
+                  classes: "nhsuk-u-font-weight-normal"
+                }
+              }
             },
-            href: "#",
-            status: {
-              tag: {
-                text: "Completed",
-                border: false,
-                colour: false,
-                classes: "nhsuk-u-font-weight-normal"
+            {
+              heading: {
+                text: "Smoking history"
+              },
+              href: "#",
+              status: {
+                tag: {
+                  text: "Incomplete",
+                  colour: "blue"
+                }
+              }
+            },
+            {
+              heading: {
+                text: "Vaccination history"
+              },
+              href: "#",
+              status: {
+                tag: {
+                  text: "Completed",
+                  border: false,
+                  colour: false,
+                  classes: "nhsuk-u-font-weight-normal"
+                }
+              }
+            },
+            {
+              heading: {
+                text: "Alcohol use"
+              },
+              href: "#",
+              status: {
+                tag: {
+                  text: "Incomplete",
+                  colour: "blue"
+                }
+              }
+            },
+            {
+              heading: {
+                text: "Body measurements"
+              },
+              href: "#",
+              status: {
+                tag: {
+                  text: "Incomplete",
+                  colour: "blue"
+                }
               }
             }
-          },
-          {
-            heading: {
-              text: "Smoking history"
-            },
-            href: "#",
-            status: {
-              tag: {
-                text: "Incomplete",
-                colour: "blue"
-              }
-            }
-          },
-          {
-            heading: {
-              text: "Vaccination history"
-            },
-            href: "#",
-            status: {
-              tag: {
-                text: "Completed",
-                border: false,
-                colour: false,
-                classes: "nhsuk-u-font-weight-normal"
-              }
-            }
-          },
-          {
-            heading: {
-              text: "Alcohol use"
-            },
-            href: "#",
-            status: {
-              tag: {
-                text: "Incomplete",
-                colour: "blue"
-              }
-            }
-          },
-          {
-            heading: {
-              text: "Body measurements"
-            },
-            href: "#",
-            status: {
-              tag: {
-                text: "Incomplete",
-                colour: "blue"
-              }
-            }
-          }
-        ]
-      }) }}
+          ]
+        }) }}
 
-      {{ button({
-        text: "Send"
-      }) }}
+        {{ button({
+          text: "Send"
+        }) }}
 
+      </div>
     </div>
   </div>
 {% endblock %}
