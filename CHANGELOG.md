@@ -1,5 +1,11 @@
 # NHS digital service manual Changelog
 
+## 9.0.0 – TBC
+
+:wrench: **Maintenance**
+
+- Contain content pages with `nhsuk-u-reading-width` instead of `nhsuk-grid-column-two-thirds` to improve line lengths
+
 ## 8.16.0 – 10 December 2026
 
 :new: **New features**
