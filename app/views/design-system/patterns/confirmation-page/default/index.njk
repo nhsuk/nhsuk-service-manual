@@ -9,49 +9,51 @@ previewLayout: design-example-wrapper-full
 
 {% block content %}
   <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-two-thirds">
+    <div class="nhsuk-grid-column-full">
+      <div class="nhsuk-u-reading-width">
 
-      {{ panel({
-        heading: "Booking complete",
-        text: "We have sent you a confirmation email"
-      }) }}
+        {{ panel({
+          heading: "Booking complete",
+          text: "We have sent you a confirmation email"
+        }) }}
 
-      <h2 class="nhsuk-heading-m">Your appointment details</h2>
+        <h2 class="nhsuk-heading-m">Your appointment details</h2>
 
-      {% set siteLocationHtml %}
-        St George's Pharmacy<br>
-        46 St George's Rd<br>
-        Elephant and Castle<br>
-        London<br>
-        SE1 6ET
-      {% endset %}
+        {% set siteLocationHtml %}
+          St George's Pharmacy<br>
+          46 St George's Rd<br>
+          Elephant and Castle<br>
+          London<br>
+          SE1 6ET
+        {% endset %}
 
-      {{ summaryList({
-        border: false,
-        rows: [
-          {
-            key: {
-              text: "Site location"
+        {{ summaryList({
+          border: false,
+          rows: [
+            {
+              key: {
+                text: "Site location"
+              },
+              value: {
+                html: siteLocationHtml
+              }
             },
-            value: {
-              html: siteLocationHtml
+            {
+              key: {
+                text: "Date and time"
+              },
+              value: {
+                text: "Thursday 15 June at 9:10am"
+              }
             }
-          },
-          {
-            key: {
-              text: "Date and time"
-            },
-            value: {
-              text: "Thursday 15 June at 9:10am"
-            }
-          }
-        ]
-      }) }}
+          ]
+        }) }}
 
-      <p>
-        <a href="#">Tell us about your experience using this service</a>
-      </p>
+        <p>
+          <a href="#">Tell us about your experience using this service</a>
+        </p>
 
+      </div>
     </div>
   </div>
 {% endblock %}

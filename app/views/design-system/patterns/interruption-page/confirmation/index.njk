@@ -19,30 +19,32 @@ previewLayout: design-example-wrapper-full
 
 {% block content %}
   <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-two-thirds">
+    <div class="nhsuk-grid-column-full">
+      <div class="nhsuk-u-reading-width">
 
-      {% set panelHtml %}
-        <p>You will be able to reschedule your appointment for another time, but this may delay your treatment.</p>
+        {% set panelHtml %}
+          <p>You will be able to reschedule your appointment for another time, but this may delay your treatment.</p>
 
-        <p>Cancelling your appointment cannot be undone.</p>
-        <div class="nhsuk-button-group">
-          {{ button({
-            text: "Cancel appointment",
-            href: "#",
-            variant: "reverse"
-          }) }}
-        </div>
-      {% endset %}
+          <p>Cancelling your appointment cannot be undone.</p>
+          <div class="nhsuk-button-group">
+            {{ button({
+              text: "Cancel appointment",
+              href: "#",
+              variant: "reverse"
+            }) }}
+          </div>
+        {% endset %}
 
-      {{ panel({
-        heading: {
-          text: "Confirm you want to cancel your hospital appointment",
-          size: "l"
-        },
-        html: panelHtml,
-        variant: "interruption"
-      }) }}
+        {{ panel({
+          heading: {
+            text: "Confirm you want to cancel your hospital appointment",
+            size: "l"
+          },
+          html: panelHtml,
+          variant: "interruption"
+        }) }}
 
+      </div>
     </div>
   </div>
 {% endblock %}

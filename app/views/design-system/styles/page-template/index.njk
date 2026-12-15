@@ -116,7 +116,12 @@
 
   <h3 id="transactional-page-template">Transactional page template</h3>
 
-  <p>The transactional page template example uses the <a href="/design-system/components/header#NHS-transactional-service-header">transactional service header</a> and a <a href="/design-system/components/back-link">back link</a> component.</p>
+  <p>The transactional page template example uses the <a href="/design-system/components/header#nhs-logo-and-service-name">header with NHS logo and service name</a> and a <a href="/design-system/components/back-link">back link</a> component.</p>
+  
+  <p>Vertical padding is reduced on transactional services using the <code>nhsuk-main-wrapper--s</code> modifier class.
+  We also recommend you use a smaller <code>{{ "<h1>" | escape }}</code> heading size using the <code>nhsuk-heading-l</code> modifier class.
+
+  <p>A grid layout is used, with <code>nhsuk-grid-column-two-thirds</code> for the main content area.</p>
 
   {{ designExample({
     group: "styles",
@@ -124,14 +129,13 @@
     type: "transactional"
   }) }}
 
-  <p>Vertical padding is reduced on transactional services using the <code>nhsuk-main-wrapper--s</code> modifier class.
-  We also recommend you use a smaller <code>{{ "<h1>" | escape }}</code> heading size using the <code>nhsuk-heading-l</code> modifier class.
-
   <h3 id="content-page-template">Content page template</h3>
 
   <p>The content page template example includes navigation and search in the <a href="/design-system/components/header">header</a> and a <a href="/design-system/components/back-link">breadcrumbs</a> component.</p>
 
-  <p>We recommend you use a larger <code>{{ "<h1>" | escape }}</code> heading size using the <code>nhsuk-heading-xl</code> modifier class. Content pages may need more heading levels and the larger size makes the heading hierarchy clearer.
+  <p>We recommend you use a larger <code>{{ "<h1>" | escape }}</code> heading size using the <code>nhsuk-heading-xl</code> modifier class. Content pages may need more heading levels and the larger size makes the heading hierarchy clearer.</p>
+
+  <p>Where there is no need for a grid, we use the <code>nhsuk-u-reading-width</code> <a href="/design-system/styles/override-classes">override class</a> to limit the number of characters per line.</p>
 
   {{ designExample({
     group: "styles",

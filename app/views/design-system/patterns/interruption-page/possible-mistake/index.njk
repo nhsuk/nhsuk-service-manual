@@ -19,29 +19,31 @@ previewLayout: design-example-wrapper-full
 
 {% block content %}
   <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-two-thirds">
+    <div class="nhsuk-grid-column-full">
+      <div class="nhsuk-u-reading-width">
 
-      {% set panelHtml %}
-        <p>You entered your weight as <strong>21.4 kilograms</strong>. This is lower than expected.</p>
-        <div class="nhsuk-button-group">
-          {{ button({
-            text: "Yes, this is correct",
-            href: "#",
-            variant: "reverse"
-          }) }}
-          <a href="#">Change my weight</a>
-        </div>
-      {% endset %}
+        {% set panelHtml %}
+          <p>You entered your weight as <strong>21.4 kilograms</strong>. This is lower than expected.</p>
+          <div class="nhsuk-button-group">
+            {{ button({
+              text: "Yes, this is correct",
+              href: "#",
+              variant: "reverse"
+            }) }}
+            <a href="#">Change my weight</a>
+          </div>
+        {% endset %}
 
-      {{ panel({
-        heading: {
-          text: "Is your weight correct?",
-          size: "l"
-        },
-        html: panelHtml,
-        variant: "interruption"
-      }) }}
+        {{ panel({
+          heading: {
+            text: "Is your weight correct?",
+            size: "l"
+          },
+          html: panelHtml,
+          variant: "interruption"
+        }) }}
 
+      </div>
     </div>
   </div>
 {% endblock %}
