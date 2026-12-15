@@ -27,35 +27,37 @@ previewLayout: design-example-wrapper-full
 
 {% block content %}
   <div class="nhsuk-grid-row">
-    <div class="nhsuk-grid-column-two-thirds">
+    <div class="nhsuk-grid-column-full">
+      <div class="nhsuk-u-reading-width">
 
-      <h1 class="nhsuk-heading-xl">Register with a GP surgery: Anywhere Medical Centre</h1>
-      <p>Use this service to register yourself or someone else with a GP surgery for the first time or to transfer to a new GP surgery.</p>
-      <p>Do not use this service if you:</p>
-      <ul>
-        <li>need medical help right now – instead visit <a href="#">NHS 111 online</a></li>
-        <li>want to make an urgent appointment – instead contact your current GP</li>
-      </ul>
-      <h2 class="nhsuk-heading-l">How long it takes</h2>
-      <p>It takes around 15 minutes to complete a registration.</p>
-      <p>Your preferred GP surgery should register you within 1 to 5 working days of receiving your details.</p>
+        <h1 class="nhsuk-heading-xl">Register with a GP surgery: Anywhere Medical Centre</h1>
+        <p>Use this service to register yourself or someone else with a GP surgery for the first time or to transfer to a new GP surgery.</p>
+        <p>Do not use this service if you:</p>
+        <ul>
+          <li>need medical help right now – instead visit <a href="#">NHS 111 online</a></li>
+          <li>want to make an urgent appointment – instead contact your current GP</li>
+        </ul>
+        <h2 class="nhsuk-heading-l">How long it takes</h2>
+        <p>It takes around 15 minutes to complete a registration.</p>
+        <p>Your preferred GP surgery should register you within 1 to 5 working days of receiving your details.</p>
 
-      <h2 class="nhsuk-heading-l">Before you start</h2>  
- 
-      <p>By using this service you agree to our <a href="#">terms of use</a> and confirm that you have read the <a href="#">privacy policy</a>.</p>
+        <h2 class="nhsuk-heading-l">Before you start</h2>  
+  
+        <p>By using this service you agree to our <a href="#">terms of use</a> and confirm that you have read the <a href="#">privacy policy</a>.</p>
 
-      {{ button({
-        text: "Start now",
-        href: "#"
-      }) }}
+        {{ button({
+          text: "Start now",
+          href: "#"
+        }) }}
 
-      <h2 class="nhsuk-heading-l">Other ways to register</h2>
-      <ul>
-        <li>Fill in the <a href="#">Register with a GP surgery paper form (PDF only, 457 KB, 8 pages)</a> and take it to the surgery you want to join.</li>
-        <li>Contact the surgery you want to join directly.</li>
-      </ul>
-      <p>You can view <a href="#">guidance about how to register with a GP</a>.</p>
+        <h2 class="nhsuk-heading-l">Other ways to register</h2>
+        <ul>
+          <li>Fill in the <a href="#">Register with a GP surgery paper form (PDF only, 457 KB, 8 pages)</a> and take it to the surgery you want to join.</li>
+          <li>Contact the surgery you want to join directly.</li>
+        </ul>
+        <p>You can view <a href="#">guidance about how to register with a GP</a>.</p>
 
+      </div>
     </div>
   </div>
 {% endblock %}
