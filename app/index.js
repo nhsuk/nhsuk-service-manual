@@ -17,6 +17,8 @@ const filters = require('../lib/filters')
 const macroOptions = require('../lib/macro-options')
 const PageIndex = require('../lib/page-index')
 const authentication = require('../middleware/authentication')
+const checkRoutes = require('../middleware/check-routes')
+const renderPageNotFound = require('../middleware/render-page-not-found')
 const routing = require('../middleware/routing')
 
 const { NODE_ENV } = process.env
@@ -25,6 +27,9 @@ const pageIndex = new PageIndex(config)
 
 // Initialise applications
 const app = express()
+
+// Use case sensitive routes for consistency with `req.path`
+app.set('case sensitive routing', true)
 
 // Authentication middleware
 app.use(authentication)
@@ -48,6 +53,13 @@ app.use(
   })
 )
 
+// Check for unsafe paths before any routing
+app.use(checkRoutes)
+
+app.get('/assets/NHS_design_principles.pdf', (req, res) => {
+  res.redirect('/assets/nhs-design-principles.pdf')
+})
+
 /**
  * Send different cache-control headers depending on the file path
  *
@@ -64,7 +76,8 @@ app.use(
     setHeaders(res) {
       res.set('Cache-Control', 'public,max-age=0,must-revalidate')
     }
-  })
+  }),
+  renderPageNotFound
 )
 
 /**
@@ -98,7 +111,8 @@ app.use('/javascripts', [
 
     // Redirect or 404 page
     return redirectTo ? res.redirect(redirectTo) : next()
-  }
+  },
+  renderPageNotFound
 ])
 
 /**
@@ -132,7 +146,8 @@ app.use('/stylesheets', [
 
     // Redirect or 404 page
     return redirectTo ? res.redirect(redirectTo) : next()
-  }
+  },
+  renderPageNotFound
 ])
 
 // View engine (nunjucks)
@@ -159,16 +174,19 @@ env.addGlobal('nhsukFrontendVersion', nhsukFrontendPkg.version)
 env.addFilter('highlight', filters.highlight)
 env.addFilter('kebabCase', filters.kebabCase)
 env.addFilter('slugify', filters.slugify)
+env.addFilter('tojson', filters.tojson)
 env.addFilter('unindent', filters.unindent)
 
-// Render standalone design examples
-app.get('/design-example/:group/:item/:type', (req, res, next) => {
+/**
+ * Render standalone design examples
+ */
+app.get('/design-example/:group/:item/:type', (req, res) => {
   const { params, query } = req
   const { group, item, type } = params
 
   // Continue to 404 page
   if (!fileHelper.hasNunjucksPath({ group, item, type })) {
-    return next()
+    return renderPageNotFound(req, res)
   }
 
   // Get the given example as HTML.
@@ -200,6 +218,23 @@ app.get('/design-example/:group/:item/:type', (req, res, next) => {
     item,
     javascript
   })
+})
+
+/**
+ * Skip standalone design examples routed via `/design-system`
+ *
+ * - ✅ /design-example/components/character-count/default
+ * - ❌ /design-system/components/character-count/default
+ */
+app.get('/design-system/:group/:item/:type', (req, res, next) => {
+  const { group, item, type } = req.params
+
+  // Continue to 404 page
+  if (fileHelper.hasNunjucksPath({ group, item, type })) {
+    return renderPageNotFound(req, res)
+  }
+
+  next()
 })
 
 app.get('/search', (req, res) => {
@@ -248,10 +283,6 @@ app.get('/suggestions', (req, res) => {
 
   res.set({ 'Content-Type': 'application/json' })
   res.status(200).send(JSON.stringify(slicedResults))
-})
-
-app.get('/assets/NHS_design_principles.pdf', (req, res) => {
-  res.redirect('/assets/nhs-design-principles.pdf')
 })
 
 app.get('/slack', (req, res) => {
@@ -310,6 +341,36 @@ app.get('/service-standard/:page', (req, res) => {
     301,
     `/standards-and-technology/service-standard-points/${req.params.page}`
   )
+})
+
+// Redirects for lowercase technology URLs
+
+app.get('/standards-and-technology/technology/NHS-login', (req, res) => {
+  res.redirect(301, '/standards-and-technology/technology/nhs-login')
+})
+
+app.get(
+  '/standards-and-technology/technology/personal-demographics-service-PDS',
+  (req, res) => {
+    res.redirect(
+      301,
+      '/standards-and-technology/technology/personal-demographics-service-pds'
+    )
+  }
+)
+
+// Redirects for index URLs
+
+app.get('/design-system/index', (req, res) => {
+  res.redirect(301, '/design-system')
+})
+
+app.get('/design-system/styles/use-frutiger-font/index', (req, res) => {
+  res.redirect(301, '/design-system/styles/use-frutiger-font')
+})
+
+app.get('/content/how-to-write-good-questions-for-forms/index', (req, res) => {
+  res.redirect(301, '/content/how-to-write-good-questions-for-forms')
 })
 
 // Redirects for accessibility URLs
@@ -386,11 +447,7 @@ app.get('/robots.txt', (_, res) => {
 app.use(routing.matchRoutes)
 
 // Render 404 page
-app.all('/*subPaths', (_, res) => {
-  res.statusCode = 404
-  res.locals.basePath = '/page-not-found'
-  res.render('page-not-found')
-})
+app.use(renderPageNotFound)
 
 // Run application on configured port
 if (NODE_ENV !== 'production') {

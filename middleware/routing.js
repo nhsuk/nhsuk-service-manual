@@ -60,6 +60,21 @@ function matchRoutes(req, res, next) {
     templatePath = templatePath.slice(0, -1) // [6]
   }
 
+  // Skip explicit index paths, e.g. `/index` or `/example/index`
+  if (templatePath === 'index' || templatePath.endsWith('/index')) {
+    return next()
+  }
+
+  // Skip Nunjucks paths
+  if (
+    templatePath.endsWith('.njk') ||
+    templatePath.startsWith('includes') ||
+    templatePath.startsWith('layouts') ||
+    templatePath.startsWith('macros')
+  ) {
+    return next()
+  }
+
   if (templatePath === '') {
     templatePath = 'index' // [7]
   }

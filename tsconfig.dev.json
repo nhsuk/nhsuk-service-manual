@@ -11,6 +11,7 @@
   "include": [
     "./app/**/*.test.mjs",
     "./lib/**/*.test.mjs",
+    "./middleware/**/*.test.mjs",
     "./.prettierrc.js",
     "./.stylelintrc.js",
     "./*.config.js",

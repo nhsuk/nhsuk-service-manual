@@ -1,5 +1,11 @@
 # NHS digital service manual Changelog
 
+## 8.16.1 – 18 December 2026
+
+:wrench: **Maintenance**
+
+- Improvements to page routing to check for unsafe paths
+
 ## 8.16.0 – 10 December 2026
 
 :new: **New features**
