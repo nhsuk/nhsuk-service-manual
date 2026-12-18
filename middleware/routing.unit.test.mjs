@@ -67,6 +67,13 @@ describe('matchRoutes', () => {
   })
 
   it.each([
+    // No Nunjucks paths
+    '/includes/header',
+    '/layouts/layout',
+    '/macros/design-example/macro',
+    '/index.njk',
+
+    // No index paths
     '/design-example/components/character-count/default/index',
     '/design-example/components/character-count/index',
     '/index/',

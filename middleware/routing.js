@@ -65,6 +65,16 @@ function matchRoutes(req, res, next) {
     return next()
   }
 
+  // Skip Nunjucks paths
+  if (
+    templatePath.endsWith('.njk') ||
+    templatePath.startsWith('includes') ||
+    templatePath.startsWith('layouts') ||
+    templatePath.startsWith('macros')
+  ) {
+    return next()
+  }
+
   if (templatePath === '') {
     templatePath = 'index' // [7]
   }
