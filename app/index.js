@@ -405,11 +405,7 @@ app.get('/robots.txt', (_, res) => {
 app.use(routing.matchRoutes)
 
 // Render 404 page
-app.all('/*subPaths', (_, res) => {
-  res.statusCode = 404
-  res.locals.basePath = '/page-not-found'
-  res.render('page-not-found')
-})
+app.use(renderPageNotFound)
 
 // Run application on configured port
 if (NODE_ENV !== 'production') {
