@@ -26,6 +26,9 @@ const pageIndex = new PageIndex(config)
 // Initialise applications
 const app = express()
 
+// Use case sensitive routes for consistency with `req.path`
+app.set('case sensitive routing', true)
+
 // Authentication middleware
 app.use(authentication)
 
@@ -311,6 +314,22 @@ app.get('/service-standard/:page', (req, res) => {
     `/standards-and-technology/service-standard-points/${req.params.page}`
   )
 })
+
+// Redirects for lowercase technology URLs
+
+app.get('/standards-and-technology/technology/NHS-login', (req, res) => {
+  res.redirect(301, '/standards-and-technology/technology/nhs-login')
+})
+
+app.get(
+  '/standards-and-technology/technology/personal-demographics-service-PDS',
+  (req, res) => {
+    res.redirect(
+      301,
+      '/standards-and-technology/technology/personal-demographics-service-pds'
+    )
+  }
+)
 
 // Redirects for accessibility URLs
 
