@@ -116,7 +116,7 @@
 
   {% if adobeTrackingUrl %}
   <script type="module">
-    window.digitalData = {{ digitalData | dump | safe }};
+    window.digitalData = {{ digitalData | tojson(2) | indent(4) }};
   </script>
 
   <!-- Adobe Analytics -->
