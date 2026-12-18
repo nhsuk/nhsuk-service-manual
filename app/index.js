@@ -17,6 +17,7 @@ const filters = require('../lib/filters')
 const macroOptions = require('../lib/macro-options')
 const PageIndex = require('../lib/page-index')
 const authentication = require('../middleware/authentication')
+const checkRoutes = require('../middleware/check-routes')
 const renderPageNotFound = require('../middleware/render-page-not-found')
 const routing = require('../middleware/routing')
 
@@ -51,6 +52,9 @@ app.use(
     }
   })
 )
+
+// Check for unsafe paths before any routing
+app.use(checkRoutes)
 
 app.get('/assets/NHS_design_principles.pdf', (req, res) => {
   res.redirect('/assets/nhs-design-principles.pdf')
