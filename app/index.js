@@ -17,6 +17,7 @@ const filters = require('../lib/filters')
 const macroOptions = require('../lib/macro-options')
 const PageIndex = require('../lib/page-index')
 const authentication = require('../middleware/authentication')
+const renderPageNotFound = require('../middleware/render-page-not-found')
 const routing = require('../middleware/routing')
 
 const { NODE_ENV } = process.env
@@ -51,6 +52,10 @@ app.use(
   })
 )
 
+app.get('/assets/NHS_design_principles.pdf', (req, res) => {
+  res.redirect('/assets/nhs-design-principles.pdf')
+})
+
 /**
  * Send different cache-control headers depending on the file path
  *
@@ -67,7 +72,8 @@ app.use(
     setHeaders(res) {
       res.set('Cache-Control', 'public,max-age=0,must-revalidate')
     }
-  })
+  }),
+  renderPageNotFound
 )
 
 /**
@@ -101,7 +107,8 @@ app.use('/javascripts', [
 
     // Redirect or 404 page
     return redirectTo ? res.redirect(redirectTo) : next()
-  }
+  },
+  renderPageNotFound
 ])
 
 /**
@@ -135,7 +142,8 @@ app.use('/stylesheets', [
 
     // Redirect or 404 page
     return redirectTo ? res.redirect(redirectTo) : next()
-  }
+  },
+  renderPageNotFound
 ])
 
 // View engine (nunjucks)
@@ -165,13 +173,13 @@ env.addFilter('slugify', filters.slugify)
 env.addFilter('unindent', filters.unindent)
 
 // Render standalone design examples
-app.get('/design-example/:group/:item/:type', (req, res, next) => {
+app.get('/design-example/:group/:item/:type', (req, res) => {
   const { params, query } = req
   const { group, item, type } = params
 
   // Continue to 404 page
   if (!fileHelper.hasNunjucksPath({ group, item, type })) {
-    return next()
+    return renderPageNotFound(req, res)
   }
 
   // Get the given example as HTML.
@@ -251,10 +259,6 @@ app.get('/suggestions', (req, res) => {
 
   res.set({ 'Content-Type': 'application/json' })
   res.status(200).send(JSON.stringify(slicedResults))
-})
-
-app.get('/assets/NHS_design_principles.pdf', (req, res) => {
-  res.redirect('/assets/nhs-design-principles.pdf')
 })
 
 app.get('/slack', (req, res) => {
