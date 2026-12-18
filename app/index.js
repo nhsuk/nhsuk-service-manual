@@ -172,7 +172,9 @@ env.addFilter('kebabCase', filters.kebabCase)
 env.addFilter('slugify', filters.slugify)
 env.addFilter('unindent', filters.unindent)
 
-// Render standalone design examples
+/**
+ * Render standalone design examples
+ */
 app.get('/design-example/:group/:item/:type', (req, res) => {
   const { params, query } = req
   const { group, item, type } = params
@@ -211,6 +213,23 @@ app.get('/design-example/:group/:item/:type', (req, res) => {
     item,
     javascript
   })
+})
+
+/**
+ * Skip standalone design examples routed via `/design-system`
+ *
+ * - ✅ /design-example/components/character-count/default
+ * - ❌ /design-system/components/character-count/default
+ */
+app.get('/design-system/:group/:item/:type', (req, res, next) => {
+  const { group, item, type } = req.params
+
+  // Continue to 404 page
+  if (fileHelper.hasNunjucksPath({ group, item, type })) {
+    return renderPageNotFound(req, res)
+  }
+
+  next()
 })
 
 app.get('/search', (req, res) => {
