@@ -174,6 +174,7 @@ env.addGlobal('nhsukFrontendVersion', nhsukFrontendPkg.version)
 env.addFilter('highlight', filters.highlight)
 env.addFilter('kebabCase', filters.kebabCase)
 env.addFilter('slugify', filters.slugify)
+env.addFilter('tojson', filters.tojson)
 env.addFilter('unindent', filters.unindent)
 
 /**
