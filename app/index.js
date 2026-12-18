@@ -335,6 +335,20 @@ app.get(
   }
 )
 
+// Redirects for index URLs
+
+app.get('/design-system/index', (req, res) => {
+  res.redirect(301, '/design-system')
+})
+
+app.get('/design-system/styles/use-frutiger-font/index', (req, res) => {
+  res.redirect(301, '/design-system/styles/use-frutiger-font')
+})
+
+app.get('/content/how-to-write-good-questions-for-forms/index', (req, res) => {
+  res.redirect(301, '/content/how-to-write-good-questions-for-forms')
+})
+
 // Redirects for accessibility URLs
 
 app.get(
