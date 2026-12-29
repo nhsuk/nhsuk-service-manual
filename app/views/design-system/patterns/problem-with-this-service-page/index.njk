@@ -5,7 +5,7 @@
 {% set pageSection = "Design system" %}
 {% set subSection = "Patterns" %}
 {% set theme = "Pages" %}
-{% set dateUpdated = "October 2026" %}
+{% set dateUpdated = "January 2027" %}
 {% set backlog_issue_id = "233" %}
 
 {% block beforeContent %}
@@ -26,14 +26,11 @@
 <p>Only display the page for a short time. If you cannot fix a problem quickly, close the service and use a <a href="/design-system/patterns/service-unavailable-page">service unavailable page</a>. "Quickly" means different things for different services, but for example, within an hour.</p>
 
 <h2 id="when-not-to-use">When not to use this pattern</h2>
-<p>Do not use this pattern instead of a:</p>
+<p>Do not use this pattern when:</p>
 <ul>
-  <li><a href="/design-system/patterns/page-not-found-page">page not found page</a></li>
-  <li><a href="/design-system/patterns/service-unavailable-page">service unavailable page</a></li>
-</ul>
-<p>Do not use it when:</p>
-<ul>
-  <li>a user makes a mistake completing a form – instead, use <a href="/design-system/components/error-message">error messages</a> and <a href="/design-system/components/error-summary">error summaries</a></li>
+  <li>a user is looking for a page that does not exist – instead, use a <a href="/design-system/patterns/page-not-found-page">page not found page</a></li>
+  <li>the service is unavailable on purpose, for example for maintenance – use a <a href="/design-system/patterns/service-unavailable-page">service unavailable page</a></li>
+  <li>a user makes a mistake completing a form – use <a href="/design-system/components/error-message">error messages</a> and <a href="/design-system/components/error-summary">error summaries</a></li>
   <li>a user cannot continue for an expected reason, for example because they're not eligible</li>
 </ul>
 
@@ -46,13 +43,14 @@
   <li>an alternative journey for users on a transactional service</li>
   <li>contact information if it helps meet a user need</li>
 </ul>
-
+<p>This is one of the rare times when we use the word "sorry". That's because it may be a serious problem for the user and it's our fault.</p>
 <p>If your users are trying to complete a task, such as registering for something, offer them an alternative way to do it. For example, another way to complete a form. Consider the options with your clinical team.</p>
 <p>Include contact information if it meets a user need or helps them complete their task. For example, if someone wants to cancel an appointment. Contact information should include all numbers and opening times or link to a specific page that includes numbers and opening times. If it's helpful, include "For urgent medical advice, use <a href="#">111 online</a> or call 111."</p>
 <p>If you can:</p>
 <ul>
-  <li>store previously entered information for a reasonable amount of time so users can resume their journey with re-populated information when the service becomes available again</li>
+  <li>store previously entered information for a reasonable amount of time so users can resume their journey with re-populated information when the service becomes available again, unless time sensitivity and security risks prevent you doing this</li>
   <li>tell the user what has happened to their answers if they're in the middle of a transaction</li>
+  <li>preserve the URL of the page instead of redirecting to an error page – do not tell users to refresh the page if you are redirecting them</li>
 </ul>
 <p>Do not ask the public to report errors, unless you know that this meets a user need. Users of internal systems and services may want to report issues.</p>
 <p>Have clear and concise content and do not use:</p>

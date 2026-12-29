@@ -1,11 +1,11 @@
 {% extends "layouts/app-layout.njk" %}
 
 {% set pageTitle = "Service unavailable page" %}
-{% set pageDescription = "Tell users what to do when your service is temporarily or permanently unavailable." %}
+{% set pageDescription = "Tell users what to do when your service is temporarily or permanently unavailable on purpose." %}
 {% set pageSection = "Design system" %}
 {% set subSection = "Patterns" %}
 {% set theme = "Pages" %}
-{% set dateUpdated = "October 2026" %}
+{% set dateUpdated = "January 2027" %}
 {% set backlog_issue_id = "588" %}
 
 {% block beforeContent %}
@@ -23,13 +23,12 @@
 <h2 id="when-to-use">When to use this pattern</h2>
 
 <p>Use a service unavailable page when your service cannot be used temporarily or permanently.</p>
-<p>A service might close temporarily because of:</p>
+<p>Use it when you close your service temporarily on purpose because of:</p>
 <ul>
-  <li>unplanned problems which will take time to fix</li>
-  <li>reasons outside of your control such as a hosting provider outage</li>
+  <li>an unplanned problem that will take time to fix – if you cannot fix it quickly (for example, within an hour), close your service and use this pattern</li>
   <li>planned maintenance or upgrades</li>
 </ul>
-<p>If there's an unexpected problem that you cannot fix quickly, use this pattern. "Quickly" means different things for different services, but for example, within an hour.</p>
+<p>Your service may also be unavailable temporarily for reasons outside of your control, such as a hosting provider outage. You can also use this pattern then.</p>
 <p>Have a general page in case you need to make a service unavailable quickly and do not have time to update the page. As soon as you know when the service will be available, update the page and let users know.</p>
 <p>Consider what users should do while the service is unavailable. For example, include a phone number they can contact for urgent issues or a link to a form they can download to record information temporarily.</p>
 <p>There are different versions of this pattern:</p>
@@ -58,10 +57,10 @@
 
 <p>This is one of the rare times when we use the word "sorry". That's because it may be a serious problem for the user and it's our fault.</p>
 <p>If your users are trying to complete a task, such as registering for something, offer them an alternative way to do it. For example, another way to complete a form. Consider the options with your clinical team.</p>
-<p>Include contact information if it meets a user need or helps them complete their task. For example, if someone wants to cancel an appointment. Contact information should include all numbers and opening times or link to a specific page that includes numbers and opening times. If it's helpful, include "If you need urgent medical advice, use <a href="#">111 online</a> or call 111."</p>
+<p>Include contact information if it meets a user need or helps them complete their task, for example if someone wants to cancel an appointment. Contact information should include all numbers and opening times or link to a specific page that includes numbers and opening times. If it's helpful, include "If you need urgent medical advice, use <a href="#">111 online</a> or call 111."</p>
 <p>If you can:</p>
 <ul>
-  <li>store previously entered information for a reasonable amount of time so users can resume their journey with re-populated information when the service becomes available again</li>
+  <li>store previously entered information for a reasonable amount of time so users can resume their journey with re-populated information when the service becomes available again, unless time sensitivity and security risks prevent you doing this</li>
   <li>tell the user what has happened to their answers if they're in the middle of a transaction</li>
 </ul>
 <p>Do not ask the public to report errors, unless you know that this meets a user need. Users of internal systems and services may want to report issues.</p>
@@ -95,6 +94,7 @@
 <ul>
   <li>any updates you have on progress to resolve it</li>
   <li>if possible, how long it might take</li>
+  <li>if the issue only affects parts of the service</li>
 </ul>
 <p>Keep it updated if the situation changes.</p>
 
@@ -113,7 +113,7 @@
     classes: "app-example__heading"
   }) }}
   <h2 class="nhsuk-heading-s">Service unavailable tonight</h2>
-  <p>This service will be unavailable from 11.59pm on 2 October to 2am on 3 October 2026.</p>
+  <p>This service will be unavailable from 11:59pm on 19 December to 2am on 20 December 2026.</p>
   <p>If you need urgent medical advice during this time, use <a href="#">111 online</a> or call 111.</p>
 </div>
 
@@ -133,7 +133,7 @@
     classes: "app-example__heading"
   }) }}
   <h2 class="nhsuk-heading-s">Service unavailable</h2>
-  <p>This service is currently unavailable. You will be able to use it again from 2am on 3 August 2026.</p>
+  <p>This service is currently unavailable. You will be able to use it again from 9am on Monday 1 February 2027.</p>
   <p>If you need urgent medical advice, use <a href="#">111 online</a> or call 111.</p>
 </div>
 
