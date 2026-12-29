@@ -269,12 +269,14 @@
   <p>As far as possible, spell out months in full. Screen readers read out shortened months (Jan, Feb and so on) in inconsistent and sometimes confusing ways.</p>
 
   <h2 id="time">Time</h2>
+  <h3 id="12-hour-clock">12-hour clock</h3>
+  <p>We use the 12-hour clock, for example 5:30pm or 2:30am.</p>
 
   {{ table({
     caption: {
-      text: "Time examples",
-      classes: "nhsuk-u-visually-hidden"
+      text: "12-hour clock examples"
     },
+      firstCellIsHeader: true,
     head: [
       {
         text: "We use:"
@@ -289,7 +291,7 @@
           text: "5pm"
         },
         {
-          text: "5.00pm or 1700hrs"
+          text: "5:00pm or 1700hrs"
         }
       ],
       [
@@ -297,7 +299,7 @@
           text: "5:30pm"
         },
         {
-          text: "5.30pm or 1730hrs"
+          text: "17:30 or 1730hrs"
         }
       ],
       [
@@ -322,6 +324,73 @@
         },
         {
           text: "6.5hrs"
+        }
+      ]
+    ]
+  }) }}
+
+  <p>It's OK to use 12:00pm instead of midday in a list or table. For example in a list of bookings:</p>
+  <ul>
+    <li>11.45am to 12:00pm</li>
+    <li>12:00pm to 12:15pm</li>
+    <li>12:15pm to 12:30pm</li>
+  </ul>
+
+  <h3 id="24-hour-clock">24-hour clock</h3>
+  <p>If you have evidence that users of staff systems, in particular clinical applications, need a 24-hour clock to display time, you should use one.</p>
+  <p>This could be:</p>
+  <ul>
+    <li>because your users' setting operates 24 hours</li>
+    <li>because staff need to record or know the exact time, with minimal risk of clinical errors</li>
+    <li>for consistency, to avoid staff having to switch from a 12-hour to a 24-hour clock where their other systems use 24-hour clocks</li>
+  </ul>
+
+  <p>For example, write the time as 17:30 and 02:30. If your users need to know exact time accurate to the second, write it like this: 17:30:05.</p>
+
+    {{ table({
+    caption: {
+      text: "24-hour clock examples"
+    },
+      firstCellIsHeader: true,
+    head: [
+      {
+        text: "We use:"
+      },
+      {
+        text: "We do not use:"
+      }
+    ],
+    rows: [
+      [
+        {
+          text: "17:00"
+        },
+        {
+          text: "5:00pm or 1700hrs"
+        }
+      ],
+      [
+        {
+          text: "17:30"
+        },
+        {
+          text: "5:30pm or 1730hrs"
+        }
+      ],
+      [
+        {
+          text: "00:00"
+        },
+        {
+          text: "midnight, 12am, 24:00"
+        }
+      ],
+      [
+        {
+          text: "12:00"
+        },
+        {
+          text: "midday, 12 noon, 12pm"
         }
       ]
     ]
