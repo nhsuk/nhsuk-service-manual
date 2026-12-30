@@ -47,12 +47,15 @@ export class DesignExample extends ConfigurableComponent {
     }
 
     this.bindEvents()
+    this.openOptionsFromHash()
+  }
 
+  openOptionsFromHash() {
     const hash = window.location.hash
 
     if (hash.match('^#options-')) {
-      const $optionsElement = this.$root.querySelector(hash)
-      if (!$optionsElement) {
+      const $optionsElement = document.getElementById(hash.slice(1))
+      if (!$optionsElement || !this.$root.contains($optionsElement)) {
         return
       }
 
@@ -79,6 +82,15 @@ export class DesignExample extends ConfigurableComponent {
           return
         }
 
+        // Keep native fragment navigation within an already visible table group.
+        if (
+          isLinkToTable &&
+          $optionsDetailsElement.open &&
+          $tabLink.getAttribute('aria-expanded') === 'true'
+        ) {
+          return
+        }
+
         this.handleTabClick($tabLink)
 
         $optionsDetailsElement.open = true
@@ -92,6 +104,8 @@ export class DesignExample extends ConfigurableComponent {
   }
 
   bindEvents() {
+    window.addEventListener('hashchange', () => this.openOptionsFromHash())
+
     this.tabs.forEach((tab) =>
       tab.addEventListener('click', (event) => {
         this.handleTabClick(event.currentTarget)
