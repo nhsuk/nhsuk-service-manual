@@ -82,6 +82,15 @@ export class DesignExample extends ConfigurableComponent {
           return
         }
 
+        // Keep native fragment navigation within an already visible table group.
+        if (
+          isLinkToTable &&
+          $optionsDetailsElement.open &&
+          $tabLink.getAttribute('aria-expanded') === 'true'
+        ) {
+          return
+        }
+
         this.handleTabClick($tabLink)
 
         $optionsDetailsElement.open = true
